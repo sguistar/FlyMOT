@@ -1,5 +1,7 @@
 # Fly MOT
 
+[简体中文](./README.md) | **English**
+
 Fly MOT detects and tracks individual fruit flies in video, links detections across frames, repairs trajectories, identifies tracking events, and evaluates tracking accuracy. The recommended workflow uses the modular pipeline in `src/`. A local web GUI provides a visual console for running the pipeline and inspecting results. Fly MOT accepts MP4, AVI, MKV, and MOV input and writes output video as `.mp4` using the `mp4v` codec.
 
 ## Features
@@ -19,12 +21,12 @@ Fly MOT detects and tracks individual fruit flies in video, links detections acr
 .
 ├─ main.py                    # Compatibility entry point for the default pipeline in src/main.py
 ├─ src/
-│  ├─ main.py                 # MOT pipeline entry point: run_pipeline(cfg)
+│  ├─ main.py                 # Main MOT pipeline entry point: run_pipeline(cfg)
 │  ├─ config.py               # Configuration dataclasses and fields the GUI can override
-│  ├─ association/            # Cascade matching, cost fusion, global ReID, interpolation, slot stickiness
-│  ├─ core/                   # Core data structures: Track, Detection, FrameResult
-│  ├─ detector/               # YOLO wrapper, low-confidence detection recovery, ROI cropping
-│  ├─ evaluation/             # Metrics, benchmarks, ID switch diagnostics, and conflict diagnostics
+│  ├─ association/            # Cascade matching, cost fusion, global ReID, interpolation, and slot stickiness
+│  ├─ core/                   # Core data structures including Track, Detection, and FrameResult
+│  ├─ detector/               # YOLO wrapper, low-confidence detection recovery, and ROI cropping
+│  ├─ evaluation/             # Metrics, benchmarks, ID switches, and conflict diagnostics
 │  ├─ events/                 # Diagnostics for crossings, interactions, and merged states
 │  ├─ identity/               # Appearance, shape, spatial, and temporal features and ReID encoders
 │  ├─ io_utils/               # CSV, video, cache, and log I/O
@@ -35,7 +37,7 @@ Fly MOT detects and tracks individual fruit flies in video, links detections acr
 │  ├─ render/                 # Tracking video rendering and color schemes
 │  ├─ tracklet/               # TrackBuilder, trajectory features, splitting, merging, and post-processing
 │  ├─ training/               # ReID data preparation, samplers, loss functions, and encoder training
-│  └─ web/                    # FastAPI web GUI backend, job runner, parser, and static frontend
+│  └─ web/                    # FastAPI backend, job runner, parser, and static frontend
 ├─ tests/                     # Unit and smoke tests
 ├─ coords/                    # Ground truth annotations and intermediate trajectories in CSV format
 ├─ outputs/                   # Default output directory
@@ -96,10 +98,10 @@ The pipeline writes the following results:
 ```text
 outputs/
 ├─ csv/
-│  ├─ detections.csv       # Main detection output
-│  ├─ tracks.csv           # Main tracking output
+│  ├─ detections.csv # Main detection output
+│  ├─ tracks.csv     # Main tracking output
 │  ├─ track_stats.csv
-│  ├─ events.csv           # Inspect frames flagged as interactions
+│  ├─ events.csv     # Inspect frames flagged as interactions
 │  ├─ metrics.csv
 │  ├─ recall_audit.csv
 │  ├─ stage_metrics.csv
@@ -147,7 +149,7 @@ Use `GT_generator.py` to annotate fly positions with OpenCV. Before starting, ed
 ```python
 VIDEO_PATH = r"D:\fly\min_test.mp4"
 OUTPUT_GT_CSV = r"D:\fly\coords\gt.csv"
-NUM_FLIES = 6  # Number of flies in the video
+NUM_FLIES = 6 # Number of flies in the video
 ```
 
 Launch the annotation tool:
